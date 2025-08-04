@@ -1,6 +1,6 @@
 /* istanbul ignore next */
 
-import type { Ref, WatchSource } from 'vue-demi';
+import type { Ref, ShallowRef, WatchSource } from 'vue-demi';
 
 import type { PaginationExtendsOption } from '../usePagination';
 import type { CacheData } from './utils/cache';
@@ -14,13 +14,13 @@ export interface Mutate<R> extends MutateData<R>, MutateFunction<R> {}
 
 export type State<R, P> = {
   loading: Ref<boolean>;
-  data: Ref<R | undefined>;
-  error: Ref<Error | undefined>;
+  data: ShallowRef<R | undefined>;
+  error: ShallowRef<Error | undefined>;
   params: Ref<P>;
 };
 
 export interface Query<R, P extends unknown[]> extends State<R, P> {
-  status: Ref<'pending' | 'settled'>;
+  status: ShallowRef<'pending' | 'settled'>;
   context: FunctionContext<R, P>;
   plugins: Ref<Partial<PluginType<R, P>>[]>;
 }
